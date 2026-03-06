@@ -1,0 +1,23 @@
+#!/bin/bash
+# OCR Screen Capture - seleciona área via spectacle (KDE Wayland), extrai texto e copia pro clipboard
+
+tmpfile="/tmp/ocr-capture-$$.png"
+
+# Capturar região usando spectacle (compatível com KDE Plasma Wayland)
+spectacle -r -b -n -o "$tmpfile" 2>/dev/null
+
+if [ ! -f "$tmpfile" ] || [ ! -s "$tmpfile" ]; then
+    notify-send "OCR Captura" "Captura cancelada" -t 2000
+    rm -f "$tmpfile"
+    exit 1
+fi
+
+text=$(tesseract "$tmpfile" - -l por+eng 2>/dev/null)
+rm -f "$tmpfile"
+
+if [ -n "$text" ]; then
+    wl-copy "$text"
+    notify-send "OCR Captura" "Texto copiado pro clipboard!" -t 2000
+else
+    notify-send "OCR Captura" "Nenhum texto detectado" -t 2000
+fi
