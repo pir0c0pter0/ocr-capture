@@ -1,5 +1,7 @@
 # ocr-capture
 
+**Author:** Pir0c0pter0 — pir0c0pter0000@gmail.com
+
 Capture qualquer texto visível na tela com um atalho de teclado. Selecione uma região, o texto é extraído via OCR e copiado direto pro clipboard.
 
 Funciona nativamente no **KDE Plasma Wayland**.
